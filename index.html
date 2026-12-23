@@ -3,15 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#121212">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>Precios PC Bolivia</title>
     <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
     <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            margin: 0;
-            padding: 0;
             background-color: #121212;
             color: #e0e0e0;
+            padding-bottom: 20px;
         }
         header {
             background-color: #1f1f1f;
@@ -40,7 +45,11 @@
             color: white;
             font-size: 1rem;
             width: 100%;
-            box-sizing: border-box;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #4caf50;
+            box-shadow: 0 0 0 3px rgba(76,175,80,0.15);
         }
         .lista {
             padding: 10px;
@@ -61,6 +70,7 @@
         .info {
             display: flex;
             flex-direction: column;
+            min-width: 0;
         }
         .categoria {
             font-size: 0.75rem;
@@ -72,6 +82,7 @@
         .nombre {
             font-weight: bold;
             font-size: 0.95rem;
+            word-break: break-word;
         }
         .precio {
             font-size: 1.1rem;
@@ -86,13 +97,19 @@
             color: #666;
             padding: 10px;
         }
+        .vacio {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+        .vacio .emoji { font-size: 48px; margin-bottom: 12px; }
     </style>
 </head>
 <body>
     <header>
         <h1>🖥️ Precios PC (Bs)</h1>
         <div class="buscador-container">
-            <input type="text" id="buscar" placeholder="Buscar componente... (ej: RTX, Ryzen, SSD)">
+            <input type="text" id="buscar" placeholder="Buscar componente... (ej: RTX, Ryzen, SSD)" autocomplete="off">
             <select id="categoria">
                 <option value="Todos">Todas las categorías</option>
                 <option value="Procesador">Procesador</option>
@@ -118,37 +135,54 @@
         const contadorDiv = document.getElementById('contador');
 
         function renderizar() {
-            const texto = inputBuscar.value.toLowerCase();
+            const texto = inputBuscar.value.toLowerCase().trim();
             const cat = selectCategoria.value;
 
             const filtrados = componentes.filter(item => {
-                const coincideTexto = item.nombre.toLowerCase().includes(texto);
+                const hay = (item.nombre + ' ' + item.categoria).toLowerCase();
+                const coincideTexto = !texto || texto.split(/\s+/).every(t => hay.includes(t));
                 const coincideCat = cat === "Todos" || item.categoria === cat;
                 return coincideTexto && coincideCat;
             });
 
             listaDiv.innerHTML = '';
-            contadorDiv.textContent = `Mostrando ${filtrados.length} componentes`;
+            contadorDiv.textContent = `Mostrando ${filtrados.length} componente${filtrados.length !== 1 ? 's' : ''}`;
+
+            if (filtrados.length === 0) {
+                listaDiv.innerHTML = '<div class="vacio"><div class="emoji">🔎</div><div>Sin resultados</div><div style="font-size:12px;margin-top:6px">Prueba con otra palabra</div></div>';
+                return;
+            }
 
             filtrados.forEach(item => {
                 const div = document.createElement('div');
                 div.className = 'item';
-                div.innerHTML = `
-                    <div class="info">
-                        <span class="categoria">${item.categoria}</span>
-                        <span class="nombre">${item.nombre}</span>
-                    </div>
-                    <span class="precio">Bs ${item.precio}</span>
-                `;
+                const info = document.createElement('div');
+                info.className = 'info';
+                const catSpan = document.createElement('span');
+                catSpan.className = 'categoria';
+                catSpan.textContent = item.categoria;
+                const nomSpan = document.createElement('span');
+                nomSpan.className = 'nombre';
+                nomSpan.textContent = item.nombre;
+                info.appendChild(catSpan);
+                info.appendChild(nomSpan);
+                const precio = document.createElement('span');
+                precio.className = 'precio';
+                precio.textContent = 'Bs ' + item.precio.toLocaleString('es-BO');
+                div.appendChild(info);
+                div.appendChild(precio);
                 listaDiv.appendChild(div);
             });
         }
 
         inputBuscar.addEventListener('input', renderizar);
         selectCategoria.addEventListener('change', renderizar);
-
-        // Iniciar
         renderizar();
+
+        // ===== SERVICE WORKER =====
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
     </script>
 </body>
 </html>
