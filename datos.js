@@ -151,7 +151,7 @@ const componentes = [
   { categoria: "Refrigeracion", nombre: "LC 240(2COOLERS) ASUS ROG", precio: 2960 },
   { categoria: "Refrigeracion", nombre: "RYUJIN 240(2COOLERS) ASUS ROG", precio: 2960 },
 
-  // TARJETAS DE VIDEO (Resumen)
+   // TARJETAS DE VIDEO
   { categoria: "Tarjeta de Video", nombre: "BIOSTAR GT210 1GB", precio: 530 },
   { categoria: "Tarjeta de Video", nombre: "GEFORCE GT730 4GB", precio: 1000 },
   { categoria: "Tarjeta de Video", nombre: "MSI GT1030 2GB", precio: 1150 },
@@ -159,20 +159,17 @@ const componentes = [
   { categoria: "Tarjeta de Video", nombre: "GEFORCE GTX750ti 4GB", precio: 1450 },
   { categoria: "Tarjeta de Video", nombre: "MSI GTX1650 4GB", precio: 3300 },
   { categoria: "Tarjeta de Video", nombre: "ASUS TUF GTX1650 4GB", precio: 3380 },
-  { categoria: "Tarjeta de Video", nombre: "ASUS TUF GTX1660 S 6GB", precio: 4580 },
+  { categoria: "Tarjeta de Video", nombre: "ASUS TUF GTX1660 SUP 6GB", precio: 4580 },
   { categoria: "Tarjeta de Video", nombre: "ASUS TUF GTX1660ti 6GB", precio: 4630 },
   { categoria: "Tarjeta de Video", nombre: "ASUS ROG RTX2060 6GB", precio: 5500 },
-  { categoria: "Tarjeta de Video", nombre: "ASUS DUAL RTX 5050 8GB", precio: 6200 },
   { categoria: "Tarjeta de Video", nombre: "ASUS DUAL RTX3060ti 8GB", precio: 6500 },
-  { categoria: "Tarjeta de Video", nombre: "ASUS TUF RTX3060 12GB", precio: 6550 },
-  { categoria: "Tarjeta de Video", nombre: "MSI TRIO 5060TI 8GB", precio: 7100 },
   { categoria: "Tarjeta de Video", nombre: "ASUS PRIME RTX 5060 8GB", precio: 7220 },
+  { categoria: "Tarjeta de Video", nombre: "ASUS ROG RTX3060 12GB", precio: 7850 },
   { categoria: "Tarjeta de Video", nombre: "ASUS DUAL RTX3070 8GB", precio: 8600 },
-  { categoria: "Tarjeta de Video", nombre: "ASUS TUF RTX3070ti 8GB", precio: 8930 },
-  { categoria: "Tarjeta de Video", nombre: "MSI TRX 5070 12GB", precio: 10200 },
-  { categoria: "Tarjeta de Video", nombre: "ASUS DUAL RTX4070 12GB", precio: 10450 },
-  { categoria: "Tarjeta de Video", nombre: "ASUS PRIME RTX 5060 T 16GB", precio: 11000 },
-  { categoria: "Tarjeta de Video", nombre: "ASUS ROG RTX3080 10GB", precio: 12700 },
+  { categoria: "Tarjeta de Video", nombre: "ASUS TUF RTX3070ti 8GB", precio: 8990 },
+  { categoria: "Tarjeta de Video", nombre: "ASUS DUAL RTX4070 12GB", precio: 9450 },
+  { categoria: "Tarjeta de Video", nombre: "MSI 5060TI 16GB", precio: 9980 },
+  { categoria: "Tarjeta de Video", nombre: "ASUS ROG RTX3080 10GB", precio: 10900 },
 
   // FUENTES
   { categoria: "Fuente", nombre: "AURUS 650W NO", precio: 185 },
