@@ -163,7 +163,7 @@ const componentes = [
   { categoria: "Tarjeta de Video", nombre: "ASUS TUF GTX1660ti 6GB", precio: 4630 },
   { categoria: "Tarjeta de Video", nombre: "ASUS ROG RTX2060 6GB", precio: 5500 },
   { categoria: "Tarjeta de Video", nombre: "ASUS DUAL RTX3060ti 8GB", precio: 6500 },
-  { categoria: "Tarjeta de Video", nombre: "ASUS PRIME RTX 5060 8GB", precio: 7220 },
+  { categoria: "Tarjeta de Video", nombre: "ASUS PRIME RTX 5060 8GB", precio: 7950 },
   { categoria: "Tarjeta de Video", nombre: "ASUS ROG RTX3060 12GB", precio: 7850 },
   { categoria: "Tarjeta de Video", nombre: "ASUS DUAL RTX3070 8GB", precio: 8600 },
   { categoria: "Tarjeta de Video", nombre: "ASUS TUF RTX3070ti 8GB", precio: 8990 },
