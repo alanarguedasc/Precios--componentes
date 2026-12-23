@@ -1,4 +1,4 @@
-const CACHE_NAME = 'precios-componentes-v2';
+const CACHE_NAME = 'precios-componentes-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -29,6 +29,23 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
+  const url = new URL(e.request.url);
+
+  // 1) datos.js → NETWORK-FIRST (siempre intenta traer la versión nueva)
+  if (url.pathname.endsWith('/datos.js')) {
+    e.respondWith(
+      fetch(e.request)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy));
+          return res;
+        })
+        .catch(() => caches.match(e.request))
+    );
+    return;
+  }
+
+  // 2) Resto de archivos → CACHE-FIRST (offline prioritario)
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then((res) => {
       return res || fetch(e.request).catch(() => caches.match('./index.html'));
